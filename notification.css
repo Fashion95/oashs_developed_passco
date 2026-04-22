@@ -1,0 +1,195 @@
+/* ---------- Notification Wrapper ---------- */
+.notification-wrapper {
+    position: relative;
+    display: inline-block;
+    z-index: 110;
+}
+
+.notification-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    position: relative;
+    color: #333; /* Light mode text */
+    transition: color 0.3s;
+}
+
+body.dark-mode .notification-btn {
+    color: #fff; /* Dark mode text */
+}
+
+/* Unread Badge */
+.notification-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    padding: 2px 6px;
+    font-weight: bold;
+    display: none;
+    transition: transform 0.3s;
+}
+
+/* Dropdown */
+.notification-dropdown {
+    position: absolute;
+    top: 35px;
+    right: 0;
+    width: 300px;
+    max-height: 400px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+body.dark-mode .notification-dropdown {
+    background: #2c2c2c;
+    border-color: #444;
+}
+
+/* Header & Footer */
+.notification-header, .notification-footer {
+    padding: 10px 15px;
+    background: #f8f8f8;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+body.dark-mode .notification-header,
+body.dark-mode .notification-footer {
+    background: #333;
+    border-color: #444;
+    color: #fff;
+}
+
+.notification-header button {
+    background: transparent;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+body.dark-mode .notification-header button {
+    color: #4ea1ff;
+}
+
+/* Notification List */
+.notification-dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    max-height: 300px;
+}
+
+.notification-dropdown li {
+    padding: 10px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.2s, color 0.3s, border-color 0.3s;
+}
+
+body.dark-mode .notification-dropdown li {
+    border-color: #444;
+    color: #ddd;
+}
+
+.notification-dropdown li.unread {
+    background: #eef6ff;
+    font-weight: 600;
+}
+
+body.dark-mode .notification-dropdown li.unread {
+    background: #3a3a3a;
+}
+
+.notification-dropdown li:hover {
+    background: #f5f5f5;
+}
+
+body.dark-mode .notification-dropdown li:hover {
+    background: #444;
+}
+
+.notification-dropdown li i {
+    margin-right: 10px;
+    color: #007bff;
+}
+
+body.dark-mode .notification-dropdown li i {
+    color: #4ea1ff;
+}
+
+/* Delete Icon */
+.notification-dropdown li .delete-btn {
+    margin-left: 10px;
+    color: #d9534f;
+    cursor: pointer;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(-15deg); }
+    40% { transform: rotate(15deg); }
+    60% { transform: rotate(-10deg); }
+    80% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.notification-btn.shake {
+    animation: shake 0.5s;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #27ae60; /* Success default */
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    opacity: 0.95;
+    z-index: 10000;
+    transition: all 0.5s ease;
+    font-family: sans-serif;
+}
+
+body.dark-mode .toast {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+}
+
+.toast.error { background: #e74c3c; }
+
+.toast.fade {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+.toast.hide {
+    display: none;
+}
